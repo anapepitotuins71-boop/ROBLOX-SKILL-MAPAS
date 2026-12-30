@@ -1,6 +1,6 @@
 ---
 name: roblox-map-builder
-description: Construye mapas y escenarios completos para Roblox usando solo Blender (gratis, sin servicios de pago), con composición, texturas PBR propias, luz y detalles de nivel profesional aunque el prompt sea pobre, y también replica un lugar a partir de una imagen o un vídeo. Úsala siempre que se pida un mapa, escenario, mundo, isla, castillo, ciudad, pueblo, templo, arena, lobby, puente, paisaje o entorno para Roblox, o "hazme un sitio como el de esta foto", aunque no se diga la palabra mapa. Entrega renders de control, las mallas en GLB, las texturas y el módulo Luau que lo monta con colisiones e iluminación.
+description: Construye mapas y escenarios completos para Roblox usando solo Blender (gratis, sin servicios de pago), con composición, texturas PBR propias, luz y detalles de nivel profesional aunque el prompt sea pobre, y también replica un lugar a partir de una imagen o un vídeo. Úsala siempre que se pida un mapa, escenario, mundo, isla, castillo, ciudad, pueblo, templo, arena, lobby, puente, paisaje o entorno para Roblox, o "hazme un sitio como el de esta foto", aunque no se diga la palabra mapa. También crea modelos sueltos con movimiento (un animal, un objeto, una mascota: «hazme un colibrí para Roblox»). Si el encargo es pobre, pregunta el diseño y enseña una demo antes del modelo final. Entrega renders de control, las mallas en GLB, las texturas y el módulo Luau que lo monta con colisiones e iluminación.
 ---
 
 # Constructor de mapas para Roblox (solo Blender)
@@ -20,9 +20,24 @@ Valen igual para Claude, Codex y Antigravity:
 - **Si tu zona protegida bloquea Blender** (en Codex sale «Sistema de ficheros de sólo lectura» u `open(O_TMPFILE)`), pide permiso para ejecutar ese comando fuera de ella. No sigas sin render.
 - Haz como mínimo dos vueltas de mirar y corregir, y enseña los renders.
 
+## 0. Encargo pobre: preguntar, demo y final
+
+Vale para mapas y para modelos sueltos. Lee `references/preguntas.md`.
+
+1. **Ronda 1:** pregunta el estilo, el volumen y las sombras, el movimiento o el uso, y para qué o dónde. Solo lo que no hayan dicho.
+2. **Demo, sin pedir permiso:** di «Ok, te haré la demo y dime qué cambios quieres. Es una demo básica, no es el original» y hazla en el mismo turno.
+3. **Ronda 2:** recoge los cambios y ofrece afinar colores, forma, animaciones y lo demás.
+4. **Final:** cuando le guste, constrúyelo con todo lo que pidió.
+
+Si dicen «decide tú» o «hazlo ya», no preguntes: decide y constrúyelo.
+
+## Modelos sueltos con movimiento
+
+Para un animal, objeto o mascota no uses las composiciones: escribe el archivo del modelo y usa `scripts/modelo.py`, tanto para la demo como para el final. Lee `references/modelos.md`.
+
 ## 1. Dirigir: convertir un prompt pobre en un mapa
 
-Si piden «un mapa chulo», decide tú y dilo en una línea. No devuelvas una lista de preguntas.
+Con las respuestas (o con «decide tú»), elige y dilo en una línea.
 
 | Si suena a… | composicion |
 |---|---|
